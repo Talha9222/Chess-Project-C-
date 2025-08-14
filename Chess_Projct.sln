@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chess_Projct", "Chess_Projct\Chess_Projct.vcxproj", "{93697C24-890A-4F56-B27B-91990B4ADD31}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{93697C24-890A-4F56-B27B-91990B4ADD31}.Debug|x64.ActiveCfg = Debug|x64
+		{93697C24-890A-4F56-B27B-91990B4ADD31}.Debug|x64.Build.0 = Debug|x64
+		{93697C24-890A-4F56-B27B-91990B4ADD31}.Debug|x86.ActiveCfg = Debug|Win32
+		{93697C24-890A-4F56-B27B-91990B4ADD31}.Debug|x86.Build.0 = Debug|Win32
+		{93697C24-890A-4F56-B27B-91990B4ADD31}.Release|x64.ActiveCfg = Release|x64
+		{93697C24-890A-4F56-B27B-91990B4ADD31}.Release|x64.Build.0 = Release|x64
+		{93697C24-890A-4F56-B27B-91990B4ADD31}.Release|x86.ActiveCfg = Release|Win32
+		{93697C24-890A-4F56-B27B-91990B4ADD31}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E6530DA2-3EFB-44E4-8F13-91EB4EE65212}
+	EndGlobalSection
+EndGlobal
