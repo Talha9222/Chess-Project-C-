@@ -7,6 +7,7 @@
 #include "Queen.h"
 #include "Player.h"
 #include <iostream>
+#include<string>
 
 using namespace std;
 
@@ -49,8 +50,8 @@ Board::Board()
     {
         for (int c = 0; c < 8; c++)
         {
-            if (r == 1)            Ps[r][c] = nullptr;    //Ps[r][c] = new Pawn(this, r, c, BLACK);
-            else if (r == 6)         Ps[r][c] = nullptr; // Ps[r][c] = new Pawn(this, r, c, WHITE);
+            if (r == 1)            Ps[r][c] = new Pawn(this, r, c, BLACK);
+            else if (r == 6)         Ps[r][c] = new Pawn(this, r, c, WHITE);
             else if (r == 0) {
                 if (c == 0 || c == 7) Ps[r][c] = new Rook(this, r, c, BLACK);
                 else if (c == 1 || c == 6) Ps[r][c] = new Knight(this, r, c, BLACK);
@@ -108,9 +109,8 @@ void Board::Play()
                 if (!isValidDest())
                     ShowStatus(players[Turn]->getName() + "'s Turn:  Invalid Destination...");
             } while (!isValidDest());
-            if (Ps[sr][sc]->isLegal(er, ec) == false)
-            {
-                cout << "Illegal Move..." << endl;
+            if (!Ps[sr][sc]->isLegal(er, ec)) {
+                ShowStatus(players[Turn]->getName() + "'s Turn:  Illegal move...");
             }
         } while (Ps[sr][sc]->isLegal(er, ec) == false);
 
@@ -199,3 +199,5 @@ Piece* Board::getaPs(int r, int c)
 {
     return Ps[r][c];
 }
+
+const Piece* Board::getaPs(int r, int c) const { return Ps[r][c]; }

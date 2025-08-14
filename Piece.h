@@ -4,7 +4,7 @@ class Board;
 class Piece
 {
 protected:
-	static bool isHorizontal(Board* b,int sr,int sc,int er,int ec);
+	static bool isHorizontal(Board* b, int sr,int sc,int er,int ec);
 	static bool isVertical(Board* b, int sr, int sc, int er, int ec);
 	static bool isDiagonal(Board* b, int sr, int sc, int er, int ec);
 	static bool isHorizontalPathClear(Board* b, int sr, int sc, int er, int ec);

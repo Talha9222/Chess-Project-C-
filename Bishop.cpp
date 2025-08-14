@@ -1,22 +1,16 @@
 #include "Bishop.h"
-Bishop::Bishop(Board* _b, int r, int c, COLOR _clr) :Piece(_b, r, c, _clr)
-{
+#include "Board.h"
 
-}
+Bishop::Bishop(Board* _b, int r, int c, COLOR _clr) : Piece(_b, r, c, _clr) {}
 
-void Bishop::print()
-{
-	if (clr == WHITE)
-	{
-		cout << "B";
-	}
-	else
-	{
-		cout << "b";
-	}
-}
+void Bishop::print() { cout << (clr == WHITE ? "B" : "b"); }
 
 bool Bishop::isLegal(int er, int ec)
 {
-	return isDiagonal(this->ri, this->ci, er, ec) and isDiagonalPathClear(b, this->ri, this->ci, er, ec);
+    Piece* dest = b->getaPs(er, ec);
+    if (dest && dest->getClr() == clr) return false;
+
+    if (isDiagonal(b, ri, ci, er, ec) && isDiagonalPathClear(b, ri, ci, er, ec)) return true;
+
+    return false;
 }

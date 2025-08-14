@@ -22,5 +22,6 @@ public:
 	void UpdateBoard();
 	void TurnChange();
 	Piece* getaPs(int r, int c);
+	const Piece* getaPs(int r, int c) const;
 };
 

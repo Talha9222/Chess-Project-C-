@@ -1,12 +1,12 @@
-#include"Board.h"
-#include<iostream>
+#include "Board.h"
+#include "Utility.h"   // for EnableConsoleMouseInput / RestoreConsoleInputMode
+#include <iostream>
 using namespace std;
 
-
-int main()
-{
-	Board b;
-	b.Play();
-
-	return 0;
+int main() {
+    Board b; // Board constructor will ask names using cin
+    EnableConsoleMouseInput();  // only after cin is done
+    b.Play();
+    RestoreConsoleInputMode();
 }
+

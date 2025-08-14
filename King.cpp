@@ -1,31 +1,19 @@
 #include "King.h"
-King::King(Board* _b, int r, int c, COLOR _clr) :Piece(_b, r, c, _clr)
-{
+#include "Board.h"
+#include <cstdlib>
 
-}
+King::King(Board* _b, int r, int c, COLOR _clr) : Piece(_b, r, c, _clr) {}
 
-void King::print()
-{
-	if (clr == WHITE)
-	{
-		cout << "K";
-	}
-	else
-	{
-		cout << "k";
-	}
-}
+void King::print() { cout << (clr == WHITE ? "K" : "k"); }
 
 bool King::isLegal(int er, int ec)
 {
-	int dr = abs(er - this->ri);
-	int dc = abs(ec - this->ci);
-	return dr<=1 and dc<=1 and (isHorizontal(this->ri, this->ci, er, ec) and
-		isHorizontalPathClear(b, this->ri, this->ci, er, ec))
-		or
-		(isVertical(this->ri, this->ci, er, ec) and
-			isVerticalPathClear(b, this->ri, this->ci, er, ec))
-		or
-		(isDiagonal(this->ri, this->ci, er, ec) and
-			isDiagonalPathClear(b, this->ri, this->ci, er, ec));
+    Piece* dest = b->getaPs(er, ec);
+    if (dest && dest->getClr() == clr) return false;
+
+    int dr = std::abs(er - ri);
+    int dc = std::abs(ec - ci);
+
+    // one square in any direction
+    return (dr <= 1 && dc <= 1) && !(dr == 0 && dc == 0);
 }

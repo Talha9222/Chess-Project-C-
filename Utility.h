@@ -11,3 +11,5 @@ void getRowColbyLeftClick(int& rpos, int& cpos);
 void gotoRowCol(int rpos, int cpos);
 
 void SetClr(int clr);
+void EnableConsoleMouseInput();
+void RestoreConsoleInputMode();
